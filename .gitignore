@@ -1,0 +1,7 @@
+data
+notebooks/temp/
+**/.ipynb_checkpoints
+**/__pycache__
+**/.vs
+notebooks/golden_runs/
+notebooks/injection_campaigns*

@@ -1,6 +1,5 @@
 import sys
 from time import perf_counter
-
 from map_tool_box.host.maptoolbox.modules import Utils
 from map_tool_box.host.maptoolbox.modules import MyJetson
 import copy
@@ -32,6 +31,8 @@ def play_episode_single_step_fi(environment, model, target_step=1,
     _use_jetson = USE_JETSON if use_jetson is None else use_jetson
     _jetson_ip = JETSON_IP if jetson_ip is None else jetson_ip
     _jetson_port = JETSON_PORT if jetson_port is None else jetson_port
+
+    max_allowed_sec = 80.0  # Maximum allowed time for Jetson response in seconds
 
     sock = None
     if _use_jetson:
@@ -79,7 +80,7 @@ def play_episode_single_step_fi(environment, model, target_step=1,
                 stats['steps_sent'] += 1
                 
                 jetson_action, jetson_output, latency, status = MyJetson.jetson_step(
-                    observations, sock, max_allowed_sec=78.0
+                    observations, sock, max_allowed_sec=max_allowed_sec
                 )
 
                 # Local action prediction for comparison
@@ -117,7 +118,7 @@ def play_episode_single_step_fi(environment, model, target_step=1,
                     if status == "DUE":
                         stats['due_timeouts'] += 1
                         remote_step_data['status'] = 'DUE'
-                        print(f"[DUE] Timeout (>70s) at Step {current_step}!")
+                        print(f"[DUE] Timeout (> {max_allowed_sec}s) at Step {current_step}!")
                     else:
                         stats['integrity_errors'] += 1
                         remote_step_data['status'] = 'ERROR'
@@ -201,22 +202,22 @@ def play_episode_golden(environment, model, save_observations=False, save_qvalue
 
         # Local action inference
         if save_qvalues:
-            start_time_inference = perf_counter()  # Start timing for local inference
+            #start_time_inference = perf_counter()  # Start timing for local inference
             action_value_arr, q_values_raw = model.predict2(observations)
-            end_time_inference = perf_counter()  # End timing for local inference
+            #end_time_inference = perf_counter()  # End timing for local inference
             action_value = int(action_value_arr[0]) if hasattr(action_value_arr, '__len__') else int(action_value_arr)
             q_values = q_values_raw.ravel()
         else:
-            start_time_inference = perf_counter()  # Start timing for local inference
+            #start_time_inference = perf_counter()  # Start timing for local inference
             action_value = model.predict(observations)
-            end_time_inference = perf_counter()  # End timing for local inference
+            #end_time_inference = perf_counter()  # End timing for local inference
             action_value = int(action_value[0]) if hasattr(action_value, '__len__') else int(action_value)
             q_values = None
 
-        inference_time_ms = (end_time_inference - start_time_inference) * 1000.0
+        #inference_time_ms = (end_time_inference - start_time_inference) * 1000.0
 
         # Environment step execution
-        start_time_simulation_step = perf_counter()  # Start timing for simulation step
+        #start_time_simulation_step = perf_counter()  # Start timing for simulation step
         returned_values = environment.step(action_value)
         if len(returned_values) == 3:
             observations, terminate, state = returned_values
@@ -224,8 +225,8 @@ def play_episode_golden(environment, model, save_observations=False, save_qvalue
             observations, reward, terminate, state = returned_values
         elif len(returned_values) == 5:
             observations, reward, terminate, truncate, state = returned_values
-        end_time_simulation_step = perf_counter()  # End timing for simulation step
-        simulation_step_time_ms = (end_time_simulation_step - start_time_simulation_step) * 1000.0
+        #end_time_simulation_step = perf_counter()  # End timing for simulation step
+        #simulation_step_time_ms = (end_time_simulation_step - start_time_simulation_step) * 1000.0
 
         # Cumulative path distance calculation
         p_prev = states[-1].get('point', None) if len(states) > 0 else None
@@ -248,8 +249,8 @@ def play_episode_golden(environment, model, save_observations=False, save_qvalue
             'Point_Y': round(float(p_curr.y), 2) if (p_curr is not None and hasattr(p_curr, 'y')) else '',
             'Point_Z': round(float(p_curr.z), 2) if (p_curr is not None and hasattr(p_curr, 'z')) else '',
             'Cumulative_Distance_m': round(float(total_distance), 2),
-            'Inference_Time_ms': round(float(inference_time_ms), 2),
-            'Simulation_Step_Time_ms': round(float(simulation_step_time_ms), 2)
+            #'Inference_Time_ms': round(float(inference_time_ms), 2),
+            #'Simulation_Step_Time_ms': round(float(simulation_step_time_ms), 2)
         }
         step_records.append(step_data)
 
@@ -277,9 +278,6 @@ def eval_golden(environment, model, write_path=None, save_observations=False, pr
 
     # Initialize dynamic progress bar
     pbar = tqdm(total=total_paths, desc="Evaluating Paths", unit="path", dynamic_ncols=True)
-
-    # Resolve destination CSV path for streaming telemetry
-    csv_path = str(excel_path).replace('.xlsx', '.csv') if excel_path else None
 
     while environment.spawner.has_more_paths():
         n_episodes = len(episodes)
@@ -322,8 +320,8 @@ def eval_golden(environment, model, write_path=None, save_observations=False, pr
                 'Step_Cumulative_Dist_m': rec['Cumulative_Distance_m'],
                 'Path_Final_Terminator': end_reason,
                 'Path_Goal_Reached': bool(reached_goal),
-                'Inference_Time_ms': rec['Inference_Time_ms'],
-                'Simulation_Step_Time_ms': rec['Simulation_Step_Time_ms']
+                #'Inference_Time_ms': rec['Inference_Time_ms'],
+                #'Simulation_Step_Time_ms': rec['Simulation_Step_Time_ms']
             }
             all_steps_rows.append(row)
 
@@ -362,6 +360,8 @@ def eval_golden(environment, model, write_path=None, save_observations=False, pr
 # =============================================================================
 # WARMUP FUNCTIONS
 # =============================================================================
+
+# Used for the profiling of  NvBitFI
 
 def play_episode_warmup(environment, model, target_step=1, 
                         save_observations=False, save_qvalues=False,

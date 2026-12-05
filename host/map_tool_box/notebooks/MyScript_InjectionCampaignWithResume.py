@@ -31,7 +31,7 @@ JETSON_PORT = 6006
 # 1. DIRECTORY STRUCTURE & BASELINE RETRIEVAL
 # =====================================================================
 # Source directory containing the baseline Golden Run pickle files
-golden_pickle_dir = Path("/home/g.galasso/map_tool_box/notebooks/golden_runs/pickle")
+golden_pickle_dir = Path("map_tool_box/notebooks/golden_runs/pickle")
 
 # Target injection campaign output directories inside notebooks/
 campaigns_dir = notebooks_dir / "injection_campaigns_victoria"

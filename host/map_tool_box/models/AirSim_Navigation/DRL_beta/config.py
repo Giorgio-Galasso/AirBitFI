@@ -9,8 +9,8 @@ steps_multiplier = 4 # multiplies by a path's optimal number of steps to determi
 horizon = 255 # farthest perceivable distance (meters) -- used for normalization
 roof_name = 'default'
 depth_sensor_name = 'DepthV1'
-#memory_saver = False
 memory_saver = False
+#memory_saver = True
 cache_size = 8
 
 # read any args to override above variables

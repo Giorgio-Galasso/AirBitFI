@@ -1,8 +1,0 @@
-(see the config.py file in each model subfolder for more technical details)
-
-DRL_alpha = initial model used for neural network fault tolerance, trained on old experimental repo with SB3
-DRL_beta = GT-depth map model used for NaviAdapt, trained on old experimental repo with SB3
-DRL_gamma = first model trained on new map_tool_box repository with SB3
-DRL_gamma2 = first model trained on new map_tool_box repository without SB3
-
-# all models below use the new map_tool_box repo and no longer use SB3, unless specified

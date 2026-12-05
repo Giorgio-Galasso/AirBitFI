@@ -1,17 +1,28 @@
-**/data/
-**/notebooks/temp/
-**/notebooks/golden_runs/
-**/notebooks/injection_campaigns*
-**/*_times_ms_*.txt
-**/.ipynb_checkpoints
-**/__pycache__
-**/.vs
+# Python & Jupyter
+__pycache__/
+.ipynb_checkpoints/
 
-**/file_versions/
+# IDE & Editor
+.vs/
+
+# Compiled Binaries & Build Artifacts
 *.so
 *.o
 device/nvbitfi/test-apps/simple_add/simple_add
+
+# Datasets, Logs & Experiment Outputs
+**/data/
 **/logs/
-device/**/*.txt
+**/file_versions/
+**/notebooks/temp/
+**/notebooks/golden_runs/
+**/notebooks/injection_campaigns*
+*.txt
+
+# Legacy & Local Working Scripts / Notebooks
 *_OLD.py
-**/*.txt
+host/map_tool_box/notebooks/MyNotebook_dirty.ipynb
+host/map_tool_box/notebooks/MyScript_GoldenRun.py
+host/map_tool_box/notebooks/MyScript_InjectionCampaign.py
+host/map_tool_box/notebooks/MyScript_InjectionCampaignWithResume_Arkibar.py
+host/map_tool_box/notebooks/MyScript_InjectionCampaignWithResume_Victoria.py

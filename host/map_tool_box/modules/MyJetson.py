@@ -52,7 +52,7 @@ def wait_for_jetson(ip, port, retry_delay=3.0, max_retries=None):
 
         time.sleep(retry_delay)
 
-def jetson_step_warmup(observations, sock, max_allowed_sec=70.0):
+def jetson_step_warmup(observations, sock, max_allowed_sec=80.0):
     """
     Transmits observations to the Jetson target and measures inference latency.
     Strict execution: raises ConnectionError or TimeoutError on any failure.
@@ -116,14 +116,14 @@ def jetson_step_warmup(observations, sock, max_allowed_sec=70.0):
             raise e
         raise ConnectionError(f"[WARMUP Fatal] Socket communication failure: {e}")
 
-def jetson_step(observations, sock, max_allowed_sec=70.0):
+def jetson_step(observations, sock, max_allowed_sec=80.0):
     """
     Sends observations to the Jetson board and measures inference round-trip latency.
-    If execution exceeds max_allowed_sec (70s), response is dropped and status is marked as 'DUE'.
+    If execution exceeds max_allowed_sec (80s), response is dropped and status is marked as 'DUE'.
     
     Returns:
         (action_value, output_data, latency_ms, status_code)
-        status_code: True (OK within 70s), 'DUE' (Timeout > 70s), False (Socket/Network error)
+        status_code: True (OK within {max_allowed_sec}s), 'DUE' (Timeout > {max_allowed_sec}s), False (Socket/Network error)
     """
     try:
         # Set socket timeout slightly above max threshold to avoid indefinite hangs
@@ -161,7 +161,7 @@ def jetson_step(observations, sock, max_allowed_sec=70.0):
         latency_ms = elapsed_sec * 1000.0
 
         # =====================================================================
-        # 70-SECOND TIMEOUT CHECK (DUE - Detected Unrecoverable Error)
+        # 80-SECOND TIMEOUT CHECK (DUE - Detected Unrecoverable Error)
         # =====================================================================
         if elapsed_sec > max_allowed_sec:
             print(f"\n[DUE] Execution limit exceeded ({elapsed_sec:.2f}s > {max_allowed_sec}s)!")

@@ -14,4 +14,4 @@ device/nvbitfi/test-apps/simple_add/simple_add
 **/logs/
 device/**/*.txt
 *_OLD.py
-*.txt
+**/*.txt

@@ -6,3 +6,11 @@
 **/.ipynb_checkpoints
 **/__pycache__
 **/.vs
+
+**/file_versions/
+*.so
+*.o
+device/nvbitfi/test-apps/simple_add/simple_add
+**/logs/
+device/**/*.txt
+*_OLD.py

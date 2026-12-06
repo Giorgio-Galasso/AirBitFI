@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# STEP 0: Environment Configuration (Jetson Nano & TensorRT)
+# STEP 0: Environment Configuration (Jetson Orin & TensorRT)
 export CUDA_HOME=/usr/local/cuda-11.4
 export NVBITFI_HOME=$(pwd)
 export PATH=$CUDA_HOME/bin:/usr/src/tensorrt/bin:$PATH

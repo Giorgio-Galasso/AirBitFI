@@ -12,7 +12,7 @@ import struct
 JETSON_IP = '0.0.0.0'
 PORT = 6006
 #PLAN_PATH = "sb3net.plan"
-PLAN_PATH = "/home/g.galasso/ssd/nvbit_release/tools/nvbitfi/test-apps/sb3net_trt/sb3net.plan"
+PLAN_PATH = "nvbit_release/tools/nvbitfi/test-apps/sb3net_trt/sb3net.plan"
 TRT_LOGGER = trt.Logger(trt.Logger.WARNING)
 
 def allocate_bindings_zero_copy(engine):

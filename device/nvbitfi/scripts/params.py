@@ -27,7 +27,6 @@
 import os, sys
 
 app_time = {}
-
 app_time["sb3net_trt"] = 500
 
 PYTHON_P = "python3" #Default: python
@@ -215,7 +214,7 @@ apps = {
 #                       NVBITFI_HOME + '/test-apps/sb3net_pytorch/',
 #                       'python3',
 #                       NVBITFI_HOME + '/test-apps/sb3net_pytorch/',
-#                       60, # Timeout aumentato a 60s (PyTorch on the Jetson is slow)
+#                       60, # Timeout increased to 60s (PyTorch on the Jetson is slow)
 #                       "sb3net_pytorch.py"
 #                ],
         'sb3net_trt': [

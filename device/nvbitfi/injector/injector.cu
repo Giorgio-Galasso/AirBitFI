@@ -44,15 +44,11 @@
 struct CTXstate {
     /* context id */
     int id;
-
     /* Channel used to communicate from GPU to CPU receiving thread */
     ChannelDev* channel_dev;
     ChannelHost channel_host;
-
     volatile bool recv_thread_done = false;
 };
-
-
 
 /* map to store context state */
 std::unordered_map<CUcontext, CTXstate*> ctx_state_map;
@@ -69,16 +65,14 @@ pthread_mutex_t mutex;
 
 __managed__ inj_info_t inj_info; 
 
-
-
-// void init_context_state(CUcontext ctx) {
-//     CTXstate* ctx_state = ctx_state_map[ctx];
-//     ctx_state->recv_thread_done = false;
-//     cudaMallocManaged(&ctx_state->channel_dev, sizeof(ChannelDev));
-//     ctx_state->channel_host.init((int)ctx_state_map.size() - 1, CHANNEL_SIZE,
-//                                  ctx_state->channel_dev, recv_thread_fun, ctx);
-//     nvbit_set_tool_pthread(ctx_state->channel_host.get_thread());
-// }
+/*void init_context_state(CUcontext ctx) {
+    CTXstate* ctx_state = ctx_state_map[ctx];
+    ctx_state->recv_thread_done = false;
+    cudaMallocManaged(&ctx_state->channel_dev, sizeof(ChannelDev));
+    ctx_state->channel_host.init((int)ctx_state_map.size() - 1, CHANNEL_SIZE,
+                                 ctx_state->channel_dev, recv_thread_fun, ctx);
+    nvbit_set_tool_pthread(ctx_state->channel_host.get_thread());
+}*/
 
 void reset_inj_info() {
 	inj_info.areParamsReady = false;

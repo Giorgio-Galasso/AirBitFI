@@ -55,10 +55,10 @@ def set_env_variables(inj_mode, app, igid, bfm, icount):
         else:
                 p.rf_inst = "inst_address"
 
-        p.set_paths() # Aggiorna i percorsi globali
+        p.set_paths() # Update global paths
         global stdout_fname, stderr_fname, injection_seeds_file, new_directory
 
-        # Costruiamo il percorso log nel formato del tuo params.py originale
+        # Build the log path in the format of your original params.py
         new_directory = p.NVBITFI_HOME + "/logs/" + app + "/" + app + "-group" + str(igid) + "-model" + str(bfm) + "-icount" + str(icount)
         stdout_fname = new_directory + "/" + p.stdout_file
         stderr_fname = new_directory + "/" + p.stderr_file
@@ -129,7 +129,7 @@ def create_p_file(p_filename, inj_mode, error_mode):
     outf = open(p_filename, "w")
 
     if inj_mode in [p.RF_MODE, p.INST_VALUE_MODE, p.INST_ADDRESS_MODE]:
-        # Nello standard, error_mode contiene: [igid, bfm, kname, kcount, iid, opid, bid]
+        # In the standard, error_mode contains: [igid, bfm, kname, kcount, iid, opid, bid]
         igid  = error_mode[0]
         bfm   = error_mode[1]
         kname = error_mode[2]
@@ -365,7 +365,7 @@ def run_one_injection_job(inj_mode, app, error_model, icount):
     cwd = os.getcwd()
     os.chdir(new_directory) # go to app dir
     if p.verbose: start_main = datetime.datetime.now() # current time
-    # CORREZIONE: sostituito p.app_args[app] con p.apps[app][4]
+    # FIXED: switched p.app_args[app] with p.apps[app][4] to correctly reference the application arguments
     cmd = p.script_dir[app] + "/" + p.run_script + " " + p.apps[app][4]
     if p.verbose: print (cmd)
     pr = subprocess.Popen(cmd, shell=True, executable='/bin/bash', preexec_fn=os.setsid) # run the injection job
@@ -411,13 +411,11 @@ def run_one_injection_job(inj_mode, app, error_model, icount):
     while(pr.poll()==None):
         os.killpg(os.getpgid(pr.pid), signal.SIGKILL)
     if not p.keep_logs:
-        shutil.rmtree(new_directory, True) # rimuove la cartella se non dobbiamo tenere i log
+        shutil.rmtree(new_directory, True) # remove the folder if we don't need to keep the logs
     else:
-        # CORREZIONE: Usiamo un blocco try generico per comprimere i log se keep_logs è True,
-        # senza interpellare la variabile mancante 'compress_logs'
         try:
-            shutil.make_archive(new_directory, 'gztar', new_directory) # archivia in .tar.gz
-            shutil.rmtree(new_directory, True) # rimuove la cartella non compressa
+            shutil.make_archive(new_directory, 'gztar', new_directory) # archive in .tar.gz
+            shutil.rmtree(new_directory, True) # remove the folder if we don't need to keep the logs
         except Exception as e:
             if (timeout_flag):
                 print(f"ERROR- compressing folder due to Timeout termination: {e}")
@@ -434,30 +432,26 @@ def run_one_injection_job(inj_mode, app, error_model, icount):
 # Starting point of the execution
 ###############################################################################
 def main():
-        # Controlla se i percorsi fondamentali esistono
+        
+        # Check if the fundamental paths exist
         if not os.path.isdir(p.NVBITFI_HOME): print ("Error: Regression dir not found!")
         if not os.path.isdir(p.NVBITFI_HOME + "/logs/results"): os.system("mkdir -p " + p.NVBITFI_HOME + "/logs/results")
 
-        # Intercettiamo i 4 argomenti reali inviati dall'orchestratore del professore
         if len(sys.argv) == 5:
                 start = datetime.datetime.now()
                 [app, inj_mode, line, icount] = sys.argv[1:]
-                # Dividiamo la riga per ottenere i singoli dettagli numerici del guasto
                 error_model = line.strip().split()
-                #
-                #print("Moltiplicatore bit in teoria da sovrascrivere: ", error_model[-1])
-                #error_model[-1] = "0"
-                # Mappatura difensiva: se l'orchestratore passa i vecchi log standard,
-                # i primi due elementi di error_model sono igid e bfm.
+
+                # Defensive mapping: if the orchestrator passes the old standard logs, the first two elements of error_model are igid and bfm.
                 igid = error_model[0] if len(error_model) > 0 else "0"
                 bfm  = error_model[1] if len(error_model) > 1 else "0"
-                # Inizializzazione ambiente e lancio
+
                 set_env_variables(inj_mode, app, igid, bfm, icount)
                 err_cat = run_one_injection_job(inj_mode, app, error_model, icount)
                 elapsed = datetime.datetime.now() - start
                 print ("Inj_count=%s, App=%s, Mode=%s, Time=%f, Outcome: %s" %(icount, app, inj_mode, get_seconds(elapsed), p.CAT_STR[err_cat-1]))
         else:
-                print (f"Error: Ricevuti {len(sys.argv)-1} argomenti invece di 4.")
+                print (f"Error: Received {len(sys.argv)-1} arguments instead of 4.")
                 print ("Usage: run_one_injection.py <app, inj_mode, line, injection_count>")
 
 if __name__ == "__main__":

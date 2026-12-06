@@ -26,3 +26,10 @@ host/map_tool_box/notebooks/MyScript_GoldenRun.py
 host/map_tool_box/notebooks/MyScript_InjectionCampaign.py
 host/map_tool_box/notebooks/MyScript_InjectionCampaignWithResume_Arkibar.py
 host/map_tool_box/notebooks/MyScript_InjectionCampaignWithResume_Victoria.py
+device/nvbitfi/test-apps/sb3net_trt/avg.py
+device/nvbitfi/test-apps/sb3net_trt/metriche.py
+device/nvbitfi/test-apps/sb3net_trt/profiling.py
+device/nvbitfi/test-apps/sb3net_trt/rtt.py
+device/nvbitfi/test-apps/sb3net_trt/sb3net_trt_layer_info.json
+device/nvbitfi/test-apps/sb3net_trt/test_nvbitfi.py
+device/nvbitfi/test-apps/sb3net_trt/timings.py

@@ -18,6 +18,9 @@ device/nvbitfi/test-apps/simple_add/simple_add
 **/notebooks/golden_runs/
 **/notebooks/injection_campaigns*
 *.txt
+*.swp
+*.pyc
+*.save*
 
 # Legacy & Local Working Scripts / Notebooks
 *_OLD.py
@@ -33,3 +36,19 @@ device/nvbitfi/test-apps/sb3net_trt/rtt.py
 device/nvbitfi/test-apps/sb3net_trt/sb3net_trt_layer_info.json
 device/nvbitfi/test-apps/sb3net_trt/test_nvbitfi.py
 device/nvbitfi/test-apps/sb3net_trt/timings.py
+device/nvbitfi/scripts/run_injections.py
+device/nvbitfi/test-apps/sb3net_pytorch
+device/nvbitfi/test-apps/simple_add
+device/nvbitfi/run_pipeline.sh
+device/nvbitfi/test-apps/sb3net_trt/previous_test/
+device/nvbitfi/test-apps/sb3net_trt/sb3net_fp*.plan
+device/nvbitfi/test-apps/sb3net_trt/sb3net_test.trt
+device/nvbitfi/test-apps/sb3net_trt/sdc_check.sh
+device/nvbitfi/test-apps/sb3net_trt/trt_inference_2.py
+device/nvbitfi/test-apps/sb3net_trt/trt_inference_3_time.py
+device/nvbitfi/test-apps/sb3net_trt/trt_inference_3.py
+device/nvbitfi/test-apps/sb3net_trt/trt_inference_4.py
+device/nvbitfi/test-apps/sb3net_trt/trt_inference.py
+device/nvbitfi/test_sb3net.sh
+device/nvbitfi/test.sh
+device/nvbitfi/run_pipeline.sh
